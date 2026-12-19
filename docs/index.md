@@ -24,6 +24,43 @@ locally in SQLite with a Streamlit dashboard on top.
 - **Web UI** — seven Streamlit views: Prop Hit %, Parlays, DK Props,
   Recent Form, Teams, Players, Leaderboards
 
+## See it in action
+
+Screenshots from the live Streamlit dashboard:
+
+### Prop Hit %
+How often each player clears a target line (e.g. 3PM ≥ 2) over recent games,
+with DraftKings odds and edge columns when props are stored.
+
+![Prop Hit % view](screenshots/prop-hit.png)
+
+### Parlays
+Top-N safest-leg parlays per threes line — combined hit%, odds, and EV.
+
+![Parlays view](screenshots/parlays.png)
+
+### DK Props
+DraftKings' "X+ threes" board for tonight's games: implied % vs your
+hit rate, sortable by edge.
+
+![DK Props view](screenshots/dk-props.png)
+
+### Recent Form
+Per-player averages over the last 5/10/15/20 games with 3-point deltas.
+
+![Recent Form view](screenshots/recent-form.png)
+
+### Teams & Players
+Browse rosters, season averages, game logs, and PTS/REB/AST charts.
+
+![Teams view](screenshots/teams.png)
+![Players view](screenshots/players.png)
+
+### Leaderboards
+Sortable season averages plus top-15 charts.
+
+![Leaderboards view](screenshots/leaderboards.png)
+
 ## Quickstart
 
 ```sh
