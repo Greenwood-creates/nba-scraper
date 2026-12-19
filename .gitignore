@@ -9,5 +9,7 @@ wheels/
 # Virtual environments
 .venv
 
-# Local scraped data
-/data/
+# Local scraped data — the demo DB is committed so the deployed
+# Streamlit Community Cloud app has data to render; other files ignored.
+/data/*
+!/data/nba_stats.db
