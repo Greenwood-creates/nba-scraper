@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NBA Scraper — Stats, Props &amp; Parlays</title>
+<meta name="description" content="Scrape NBA player game logs, analyze prop hit rates, pull DraftKings lines, and build top-N safest parlays — local SQLite + Streamlit dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="#top"><span class="ball"></span>NBA Scraper</a>
+    <div class="nav-links" id="navLinks">
+      <a href="#features">Features</a>
+      <a href="#views">Views</a>
+      <a href="#parlays">Parlays</a>
+      <a href="#docs">Docs</a>
+    </div>
+    <a class="btn btn-ghost" href="https://github.com/Greenwood-creates/nba-scraper" target="_blank" rel="noopener">GitHub</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="container">
+    <span class="eyebrow">Local-first · Python · SQLite · Streamlit</span>
+    <h1>NBA stats, props &amp; parlays.<br><span class="grad">Scraped. Analyzed. Yours.</span></h1>
+    <p class="sub">
+      Pull every player's game logs, measure recent form, compare your hit rates
+      against DraftKings' threes lines, and build the safest possible parlays —
+      all stored locally and served through a live dashboard.
+    </p>
+    <div class="ctas">
+      <a class="btn btn-primary" href="https://github.com/Greenwood-creates/nba-scraper" target="_blank" rel="noopener">View on GitHub →</a>
+      <a class="btn btn-ghost" href="#docs">Get started</a>
+    </div>
+    <div class="stat-strip">
+      <div class="stat"><b>30</b><span>Teams tracked</span></div>
+      <div class="stat"><b>526</b><span>Players</span></div>
+      <div class="stat"><b>9,000+</b><span>Game logs</span></div>
+      <div class="stat"><b>7</b><span>Dashboard views</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">What it does</div>
+      <h2>From raw box scores to betting edges</h2>
+      <p>stats.nba.com has no public database — this scrapes it into SQLite,
+         then layers form analysis, prop hit rates, sportsbook lines, and
+         parlay construction on top.</p>
+    </div>
+    <div class="grid cols-3">
+      <div class="card">
+        <div class="icon">🏀</div>
+        <h3>Game log database</h3>
+        <p>Traditional box scores for any player or all 30 rosters — upserted
+           by game ID, exportable to formatted CSV/XLSX.</p>
+      </div>
+      <div class="card">
+        <div class="icon">📈</div>
+        <h3>Recent Form</h3>
+        <p>Per-player averages over the last 5–20 games with 3-point volume
+           deltas — spot who's heating up before the market does.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🎯</div>
+        <h3>Prop Hit %</h3>
+        <p>How often any stat clears a target (3PM ≥ 2, PTS ≤ 30, ...) over
+           recent games — over or under, any window.</p>
+      </div>
+      <div class="card">
+        <div class="icon">💹</div>
+        <h3>DK Props board</h3>
+        <p>DraftKings "X+ threes made" milestone lines for tonight's slate —
+           implied %, American odds, and your edge vs the market.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🧾</div>
+        <h3>Parlay builder</h3>
+        <p>Top-N safest-leg parlays per line with combined hit%, odds, and EV —
+           pick 1 leg or 15 and see exactly what each adds.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🖥️</div>
+        <h3>Streamlit dashboard</h3>
+        <p>Seven views — Prop Hit %, Parlays, DK Props, Recent Form, Teams,
+           Players, Leaderboards — one command to launch.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="views" class="alt">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">The dashboard</div>
+      <h2>Seven views, one local app</h2>
+      <p>Click any screenshot to see it full size.</p>
+    </div>
+    <div class="views-grid">
+      <div class="view-card" data-full="screenshots/prop-hit.png">
+        <img src="screenshots/prop-hit.png" alt="Prop Hit % view" loading="lazy">
+        <div class="meta">
+          <span class="tag">Betting</span>
+          <h3>Prop Hit %</h3>
+          <p>Hit rates for any stat/target with DK odds &amp; edge columns.</p>
+        </div>
+      </div>
+      <div class="view-card" data-full="screenshots/parlays.png">
+        <img src="screenshots/parlays.png" alt="Parlays view" loading="lazy">
+        <div class="meta">
+          <span class="tag">Betting</span>
+          <h3>Parlays</h3>
+          <p>Top-N safest-leg parlays — combined hit%, odds, EV.</p>
+        </div>
+      </div>
+      <div class="view-card" data-full="screenshots/dk-props.png">
+        <img src="screenshots/dk-props.png" alt="DK Props view" loading="lazy">
+        <div class="meta">
+          <span class="tag">Betting</span>
+          <h3>DK Props</h3>
+          <p>Tonight's DraftKings threes board vs your hit rates.</p>
+        </div>
+      </div>
+      <div class="view-card" data-full="screenshots/recent-form.png">
+        <img src="screenshots/recent-form.png" alt="Recent Form view" loading="lazy">
+        <div class="meta">
+          <span class="tag">Analysis</span>
+          <h3>Recent Form</h3>
+          <p>Windowed averages — 3PM, 3PA, deltas vs season.</p>
+        </div>
+      </div>
+      <div class="view-card" data-full="screenshots/teams.png">
+        <img src="screenshots/teams.png" alt="Teams view" loading="lazy">
+        <div class="meta">
+          <span class="tag">Stats</span>
+          <h3>Teams</h3>
+          <p>Rosters, records, and season averages per team.</p>
+        </div>
+      </div>
+      <div class="view-card" data-full="screenshots/players.png">
+        <img src="screenshots/players.png" alt="Players view" loading="lazy">
+        <div class="meta">
+          <span class="tag">Stats</span>
+          <h3>Players</h3>
+          <p>Search any player — averages, charts, game logs.</p>
+        </div>
+      </div>
+      <div class="view-card" data-full="screenshots/leaderboards.png">
+        <img src="screenshots/leaderboards.png" alt="Leaderboards view" loading="lazy">
+        <div class="meta">
+          <span class="tag">Stats</span>
+          <h3>Leaderboards</h3>
+          <p>Sortable season averages + top-15 charts.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="parlays">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">Signature feature</div>
+      <h2>The parlay builder</h2>
+      <p>Pick a threes line and a leg count — get the safest possible legs,
+         ranked purely by your empirical hit rate.</p>
+    </div>
+    <div class="parlay-demo">
+      <div class="parlay-card">
+        <div class="head">
+          <b>2+ threes · 5 legs</b>
+          <span class="stats"><b>41.5%</b> hit · +416 · EV +114%</span>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Player</th><th class="num">Hit%</th><th class="num">GP</th><th class="num">Odds</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Grayson Allen</td><td class="num"><span class="hit-bar" style="width:90px"></span>90%</td><td class="num">10</td><td class="num">−369</td></tr>
+            <tr><td>Desmond Bane</td><td class="num"><span class="hit-bar" style="width:90px"></span>90%</td><td class="num">10</td><td class="num">−780</td></tr>
+            <tr><td>Jrue Holiday</td><td class="num"><span class="hit-bar" style="width:80px"></span>80%</td><td class="num">10</td><td class="num">−147</td></tr>
+            <tr><td>Rui Hachimura</td><td class="num"><span class="hit-bar" style="width:80px"></span>80%</td><td class="num">10</td><td class="num">−154</td></tr>
+            <tr><td>Coby White</td><td class="num"><span class="hit-bar" style="width:80px"></span>80%</td><td class="num">10</td><td class="num">−334</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="explain">
+        <p><strong>How it works:</strong> every stored DraftKings prop is joined
+        to that player's empirical hit rate over the last N games. Legs rank by
+        hit% — a 5-leg parlay is literally the 5 safest players on the board.</p>
+        <ul>
+          <li><strong>Nested sizes</strong> — the 3-leg parlay is a subset of the 5-leg, so you can see exactly what each added leg costs in hit% vs adds in odds.</li>
+          <li><strong>1 leg or 15</strong> — pick any count; the builder always takes the top-N safest.</li>
+          <li><strong>Honest math</strong> — combined hit% assumes leg independence, and parlays multiply the vig. Shown, not hidden.</li>
+        </ul>
+        <div class="formula">
+          <div class="f-row"><span>Combined hit%</span><b>Π leg hit%</b></div>
+          <div class="f-row"><span>Combined odds</span><b>Π leg odds → American</b></div>
+          <div class="f-row"><span>EV</span><b>hit% × odds − 1</b></div>
+          <div class="note">Same-game legs correlate in reality — treat combined % as an approximation.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="docs" class="alt">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">Get started</div>
+      <h2>Up and running in two minutes</h2>
+      <p>Python 3.12 + <code>uv</code>. Everything runs locally — your data,
+         your database, your keys.</p>
+    </div>
+    <div class="docs-grid">
+      <div class="term">
+        <div class="bar"><i></i><i></i><i></i></div>
+<pre><span class="c"># clone &amp; install</span>
+git clone https://github.com/Greenwood-creates/nba-scraper.git
+cd nba-scraper
+uv sync
+
+<span class="c"># track every team + all rostered players</span>
+uv run nba-scraper add-team all
+
+<span class="c"># launch the dashboard</span>
+uv run nba-scraper ui
+
+<span class="c"># betting workflow</span>
+uv run nba-scraper update
+uv run nba-scraper dk-props
+uv run nba-scraper parlays --milestones 2 --legs 1,3,5,10</pre>
+      </div>
+      <div>
+        <table class="cmd-table">
+          <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td>add-team all</td><td>Import every rostered player's logs</td></tr>
+            <tr><td>update</td><td>Re-fetch all tracked players (daily job)</td></tr>
+            <tr><td>form</td><td>Recent-N averages, 3-point focus</td></tr>
+            <tr><td>props</td><td>Prop hit rates for any stat/target</td></tr>
+            <tr><td>dk-props</td><td>Fetch tonight's DK threes board</td></tr>
+            <tr><td>parlays</td><td>Top-N safest-leg parlays</td></tr>
+            <tr><td>export</td><td>Formatted CSV/XLSX of stored logs</td></tr>
+            <tr><td>ui</td><td>Launch the Streamlit dashboard</td></tr>
+          </tbody>
+        </table>
+        <p class="explain" style="margin-top:18px">Stack: Python ·
+        <code>curl_cffi</code> (Akamai-compatible) · SQLite · pandas ·
+        Streamlit · uv. Data lives in <code>data/nba_stats.db</code>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container foot-inner">
+    <span>NBA Scraper — built with Python, caffeine, and way too many three-point attempts.</span>
+    <span class="stack">Python · curl_cffi · SQLite · pandas · Streamlit</span>
+    <a href="https://github.com/Greenwood-creates/nba-scraper" target="_blank" rel="noopener">Greenwood-creates/nba-scraper ↗</a>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <img id="lightboxImg" src="" alt="">
+  <div class="cap" id="lightboxCap"></div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
